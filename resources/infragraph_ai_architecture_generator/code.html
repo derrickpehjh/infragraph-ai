@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-fixed": "#001c39",
+                        "surface": "#131316",
+                        "primary-fixed": "#dbe1ff",
+                        "on-secondary-fixed-variant": "#004883",
+                        "surface-bright": "#3a393b",
+                        "on-primary-fixed": "#00174b",
+                        "on-primary": "#002a78",
+                        "background": "#131316",
+                        "outline": "#8d90a0",
+                        "on-surface-variant": "#c3c6d7",
+                        "on-background": "#e5e1e5",
+                        "tertiary-fixed": "#ffdbcd",
+                        "on-error": "#690005",
+                        "on-tertiary": "#581e00",
+                        "primary-fixed-dim": "#b4c5ff",
+                        "inverse-on-surface": "#313033",
+                        "surface-dim": "#131316",
+                        "surface-variant": "#353437",
+                        "outline-variant": "#434655",
+                        "on-error-container": "#ffdad6",
+                        "on-tertiary-fixed-variant": "#7d2d00",
+                        "secondary": "#a4c9ff",
+                        "on-primary-container": "#eeefff",
+                        "error-container": "#93000a",
+                        "on-surface": "#e5e1e5",
+                        "on-secondary": "#00315d",
+                        "surface-container-lowest": "#0e0e10",
+                        "surface-container-highest": "#353437",
+                        "inverse-surface": "#e5e1e5",
+                        "inverse-primary": "#0053db",
+                        "on-secondary-container": "#d6e5ff",
+                        "primary": "#b4c5ff",
+                        "tertiary": "#ffb596",
+                        "surface-container-high": "#2a2a2c",
+                        "secondary-fixed": "#d4e3ff",
+                        "secondary-fixed-dim": "#a4c9ff",
+                        "secondary-container": "#0267b8",
+                        "surface-tint": "#b4c5ff",
+                        "error": "#ffb4ab",
+                        "on-tertiary-fixed": "#360f00",
+                        "tertiary-container": "#bc4800",
+                        "primary-container": "#2563eb",
+                        "surface-container-low": "#1c1b1e",
+                        "on-tertiary-container": "#ffede6",
+                        "surface-container": "#201f22",
+                        "on-primary-fixed-variant": "#003ea8",
+                        "tertiary-fixed-dim": "#ffb596"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "md": "16px",
+                        "container-max": "1440px",
+                        "sm": "8px",
+                        "xl": "48px",
+                        "gutter": "24px",
+                        "unit": "4px",
+                        "xs": "4px",
+                        "lg": "24px"
+                    },
+                    "fontFamily": {
+                        "mono-label": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "h1": ["Inter"],
+                        "body-base": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "h2": ["Inter"]
+                    },
+                    "fontSize": {
+                        "mono-label": ["12px", {"lineHeight": "1", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                        "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "600"}],
+                        "h1": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.03em", "fontWeight": "600"}],
+                        "body-base": ["14px", {"lineHeight": "1.6", "letterSpacing": "-0.01em", "fontWeight": "400"}],
+                        "body-sm": ["13px", {"lineHeight": "1.5", "letterSpacing": "-0.01em", "fontWeight": "400"}],
+                        "h2": ["24px", {"lineHeight": "1.3", "letterSpacing": "-0.02em", "fontWeight": "500"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            background-color: #020203;
+            color: #e5e1e5;
+            font-family: 'Inter', sans-serif;
+        }
+        .glass-surface {
+            background: rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .glass-floating {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(40px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+        }
+        .active-glow {
+            box-shadow: 0 0 15px rgba(37, 99, 235, 0.3);
+        }
+        .node-connector {
+            background: linear-gradient(90deg, rgba(37, 99, 235, 0.1) 0%, rgba(37, 99, 235, 0.5) 50%, rgba(37, 99, 235, 0.1) 100%);
+            height: 1px;
+        }
+        .node-connector-active {
+            background: #2563eb;
+            box-shadow: 0 0 8px rgba(37, 99, 235, 0.8);
+            height: 2px;
+        }
+    </style>
+</head>
+<body class="overflow-hidden">
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-full w-[240px] border-r border-white/10 bg-white/5 dark:bg-black/5 backdrop-blur-3xl flex flex-col h-full shadow-[20px_0_40px_rgba(0,0,0,0.5)] z-50">
+<div class="p-6">
+<div class="text-lg font-black tracking-tighter text-white uppercase mb-1">Decision Platform</div>
+<div class="font-sans text-xs font-semibold uppercase tracking-widest text-slate-300 opacity-50">Infrastructure Engine</div>
+</div>
+<nav class="flex-1 px-2 space-y-1 mt-4">
+<div class="flex items-center gap-3 px-4 py-3 text-slate-400 transition-colors duration-200 hover:bg-white/10 hover:text-white cursor-pointer group">
+<span class="material-symbols-outlined text-xl" data-icon="search_insights">search_insights</span>
+<span class="font-sans text-sm font-medium tracking-tight">Query</span>
+</div>
+<div class="flex items-center gap-3 px-4 py-3 text-slate-400 transition-colors duration-200 hover:bg-white/10 hover:text-white cursor-pointer group">
+<span class="material-symbols-outlined text-xl" data-icon="dashboard_customize">dashboard_customize</span>
+<span class="font-sans text-sm font-medium tracking-tight">Explorer</span>
+</div>
+<div class="flex items-center gap-3 px-4 py-3 text-slate-400 transition-colors duration-200 hover:bg-white/10 hover:text-white cursor-pointer group">
+<span class="material-symbols-outlined text-xl" data-icon="compare_arrows">compare_arrows</span>
+<span class="font-sans text-sm font-medium tracking-tight">Compare</span>
+</div>
+<div class="flex items-center gap-3 px-4 py-3 text-blue-500 border-l-2 border-blue-500 bg-white/5 shadow-[0_0_15px_rgba(37,99,235,0.1)] cursor-pointer">
+<span class="material-symbols-outlined text-xl" data-icon="architecture">architecture</span>
+<span class="font-sans text-sm font-medium tracking-tight">Architect</span>
+</div>
+</nav>
+<div class="p-4 mt-auto border-t border-white/10">
+<div class="flex items-center gap-3">
+<img alt="System Operator Avatar" class="w-8 h-8 rounded-full border border-white/20" data-alt="close-up portrait of a professional male system operator in a modern tech environment with soft blue lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC9t2-J4PzFiWNFNxlK_hCP_iwKwzOeW4TsO3f_rJ9yv5_HYrDzNTjeoqpm6vUIOKal_pkGRfkJNLpSOfF1ts5Bn25e3dY6X8ZSRXPllkHbZNrK1WZhuLIabUPRmug3XBG8MnyJG_3_PBZCmiWVtYjhjlaQWj2qSPhul88Sud763jl2y832VtLp51rUh1UQnbtyd9WEYD2tG1xmCEJTFmU9Ja3Jmxqp7gv7ulzZNg9AenMO79wKg-I4XpblcxfnlCa3s3G_3NbbD71z"/>
+<div>
+<div class="text-xs font-bold text-white">Op_Admin_01</div>
+<div class="text-[10px] text-slate-400">System Level Auth</div>
+</div>
+</div>
+</div>
+</aside>
+<!-- TopAppBar -->
+<header class="sticky top-0 z-40 w-full h-16 border-b border-white/10 bg-white/4 dark:bg-black/20 backdrop-blur-2xl flex items-center justify-between px-6 pl-[264px] w-full">
+<div class="flex items-center gap-4 flex-1">
+<div class="hidden md:block text-sm font-bold text-white/90 mr-8">Decision Intelligence</div>
+<div class="relative w-96 group">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm" data-icon="search">search</span>
+<input class="w-full bg-black/40 border border-white/10 rounded-lg py-1.5 pl-10 pr-4 text-xs focus:ring-1 focus:ring-blue-500/50 focus:border-blue-500/50 outline-none transition-all" placeholder="Search architecture registry..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-4 text-slate-400">
+<span class="material-symbols-outlined hover:text-blue-400 cursor-pointer transition-colors" data-icon="sensors">sensors</span>
+<span class="material-symbols-outlined hover:text-blue-400 cursor-pointer transition-colors relative" data-icon="notifications">notifications<span class="absolute top-0 right-0 w-1.5 h-1.5 bg-blue-500 rounded-full"></span></span>
+<span class="material-symbols-outlined hover:text-blue-400 cursor-pointer transition-colors" data-icon="settings">settings</span>
+</div>
+<div class="h-8 w-[1px] bg-white/10"></div>
+<img alt="Administrator Profile" class="w-8 h-8 rounded-lg border border-white/10" data-alt="professional woman administrator in corporate setting with a focused expression and clean modern lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBELUg3E57BFIigiLuMyNzHq8V3wLqFDGCbM91ntVHKFsYqJe-9HzwfmHlOLAvtL7fl7PWNQGIb7X8NgesxnzTHGZTD5wGRFPQEBuzT6JEdipubwLzK6_OENCxGzDONzDoexBQKFHtR3iUh7Gw3_H8dwtGRFH1TIEImqBCpRa__8g6iLL91rZ1hIqWtkzysqqXggYC25CMfUNFteD3Gn5Y8KfBI0H9HTic2Gc8CM4SEGPYMGVxsIqzPLZh3-7f6XYZy-ZCstVxOYOUB"/>
+</div>
+</header>
+<!-- Main Content Grid -->
+<main class="ml-[240px] h-[calc(100vh-64px)] grid grid-cols-12 overflow-hidden">
+<!-- LEFT: Constraints Input Panel -->
+<section class="col-span-3 border-r border-white/10 p-6 overflow-y-auto bg-black/20">
+<div class="flex items-center justify-between mb-8">
+<h2 class="font-h2 text-h2 text-white">Constraints</h2>
+<span class="material-symbols-outlined text-slate-500" data-icon="tune">tune</span>
+</div>
+<div class="space-y-8">
+<!-- Cloud Provider -->
+<div class="space-y-3">
+<label class="font-mono-label text-mono-label text-slate-400 uppercase">Cloud Ecosystem</label>
+<div class="grid grid-cols-3 gap-2">
+<button class="glass-surface p-3 rounded-xl flex flex-col items-center gap-2 border-blue-500/50 bg-blue-500/10">
+<span class="material-symbols-outlined text-blue-500" data-icon="cloud">cloud</span>
+<span class="text-[10px] font-bold">AWS</span>
+</button>
+<button class="glass-surface p-3 rounded-xl flex flex-col items-center gap-2 hover:bg-white/5 transition-colors">
+<span class="material-symbols-outlined text-slate-500" data-icon="filter_drama">filter_drama</span>
+<span class="text-[10px] font-bold">GCP</span>
+</button>
+<button class="glass-surface p-3 rounded-xl flex flex-col items-center gap-2 hover:bg-white/5 transition-colors">
+<span class="material-symbols-outlined text-slate-500" data-icon="cloud_queue">cloud_queue</span>
+<span class="text-[10px] font-bold">AZURE</span>
+</button>
+</div>
+</div>
+<!-- Scale Slider -->
+<div class="space-y-4">
+<div class="flex justify-between items-end">
+<label class="font-mono-label text-mono-label text-slate-400 uppercase">Throughput Scale</label>
+<span class="text-blue-400 text-xs font-bold">10M req/sec</span>
+</div>
+<input class="w-full h-1 bg-white/10 rounded-lg appearance-none cursor-pointer accent-blue-600" type="range"/>
+<div class="flex justify-between text-[10px] text-slate-500 font-mono">
+<span>1K</span>
+<span>100K</span>
+<span>1M</span>
+<span>10M+</span>
+</div>
+</div>
+<!-- Latency Target -->
+<div class="space-y-3">
+<label class="font-mono-label text-mono-label text-slate-400 uppercase">Latency Threshold</label>
+<select class="w-full bg-white/5 border border-white/10 rounded-lg py-2 px-3 text-sm focus:ring-blue-500 outline-none">
+<option>Ultra-low (&lt; 50ms)</option>
+<option selected="">Near-real-time (&lt; 500ms)</option>
+<option>Batch processing</option>
+</select>
+</div>
+<!-- Cost Efficiency -->
+<div class="space-y-3">
+<label class="font-mono-label text-mono-label text-slate-400 uppercase">Optimization Priority</label>
+<div class="space-y-2">
+<div class="glass-surface p-4 rounded-xl flex items-center justify-between cursor-pointer border-blue-500/30">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-blue-500" data-icon="bolt">bolt</span>
+<span class="text-sm font-medium">Performance First</span>
+</div>
+<div class="w-4 h-4 rounded-full border-2 border-blue-500 flex items-center justify-center">
+<div class="w-2 h-2 bg-blue-500 rounded-full"></div>
+</div>
+</div>
+<div class="glass-surface p-4 rounded-xl flex items-center justify-between cursor-pointer opacity-50 hover:opacity-100 transition-opacity">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-slate-400" data-icon="payments">payments</span>
+<span class="text-sm font-medium">Cost Minimum</span>
+</div>
+<div class="w-4 h-4 rounded-full border-2 border-white/20"></div>
+</div>
+</div>
+</div>
+<button class="w-full bg-primary-container text-white py-4 rounded-xl font-bold text-sm flex items-center justify-center gap-2 active-glow hover:brightness-110 transition-all border-t border-white/20">
+<span class="material-symbols-outlined" data-icon="auto_awesome">auto_awesome</span>
+                    REGENERATE ARCHITECTURE
+                </button>
+</div>
+</section>
+<!-- CENTER: Architecture Diagram -->
+<section class="col-span-6 relative flex items-center justify-center p-12 overflow-hidden bg-[#020203]">
+<!-- Decorative Grid Background -->
+<div class="absolute inset-0 opacity-[0.03]" style="background-image: radial-gradient(#fff 1px, transparent 1px); background-size: 32px 32px;"></div>
+<div class="relative w-full h-full flex items-center justify-between px-8">
+<!-- Diagram Flow -->
+<div class="absolute inset-0 flex items-center justify-around pointer-events-none px-20">
+<div class="node-connector-active w-full"></div>
+<div class="node-connector-active w-full"></div>
+<div class="node-connector-active w-full"></div>
+<div class="node-connector-active w-full"></div>
+</div>
+<!-- Node: Data Source -->
+<div class="z-10 flex flex-col items-center gap-4">
+<div class="glass-floating w-24 h-24 rounded-2xl flex items-center justify-center active-glow border-blue-500/40">
+<span class="material-symbols-outlined text-4xl text-blue-500" data-icon="database">database</span>
+</div>
+<div class="text-center">
+<div class="text-[11px] font-bold text-white">Ingest</div>
+<div class="text-[9px] text-slate-400 font-mono">Raw Streams</div>
+</div>
+</div>
+<!-- Node: Streaming -->
+<div class="z-10 flex flex-col items-center gap-4">
+<div class="glass-floating w-24 h-24 rounded-2xl flex items-center justify-center active-glow border-blue-500/40">
+<span class="material-symbols-outlined text-4xl text-blue-400" data-icon="stream">stream</span>
+</div>
+<div class="text-center">
+<div class="text-[11px] font-bold text-white">Streaming</div>
+<div class="text-[9px] text-slate-400 font-mono">Kinesis/Kafka</div>
+</div>
+</div>
+<!-- Node: Processing -->
+<div class="z-10 flex flex-col items-center gap-4">
+<div class="glass-floating w-24 h-24 rounded-2xl flex items-center justify-center active-glow border-blue-500/40">
+<span class="material-symbols-outlined text-4xl text-blue-500" data-icon="settings_suggest">settings_suggest</span>
+</div>
+<div class="text-center">
+<div class="text-[11px] font-bold text-white">Processing</div>
+<div class="text-[9px] text-slate-400 font-mono">Lambda/Flink</div>
+</div>
+</div>
+<!-- Node: Storage/S3 -->
+<div class="z-10 flex flex-col items-center gap-4">
+<div class="glass-floating w-24 h-24 rounded-2xl flex items-center justify-center active-glow border-blue-500/40">
+<span class="material-symbols-outlined text-4xl text-blue-400" data-icon="folder_zip">folder_zip</span>
+</div>
+<div class="text-center">
+<div class="text-[11px] font-bold text-white">Cold Storage</div>
+<div class="text-[9px] text-slate-400 font-mono">S3 Glacier</div>
+</div>
+</div>
+<!-- Node: Vector DB -->
+<div class="z-10 flex flex-col items-center gap-4">
+<div class="glass-floating w-24 h-24 rounded-2xl flex items-center justify-center active-glow border-blue-500/40">
+<span class="material-symbols-outlined text-4xl text-blue-500" data-icon="hub">hub</span>
+</div>
+<div class="text-center">
+<div class="text-[11px] font-bold text-white">Vector DB</div>
+<div class="text-[9px] text-slate-400 font-mono">Pinecone/Weaviate</div>
+</div>
+</div>
+</div>
+<!-- Floating Status Bar -->
+<div class="absolute bottom-10 left-1/2 -translate-x-1/2 glass-floating px-6 py-3 rounded-full flex items-center gap-8">
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-blue-500 shadow-[0_0_8px_#2563eb]"></div>
+<span class="text-[10px] font-bold text-slate-300 uppercase tracking-wider">Valid Deployment Path</span>
+</div>
+<div class="h-4 w-[1px] bg-white/10"></div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-xs text-slate-400" data-icon="speed">speed</span>
+<span class="text-[10px] font-bold text-slate-300 uppercase">Avg. Latency: 124ms</span>
+</div>
+</div>
+</section>
+<!-- RIGHT: Reasoning Panel -->
+<section class="col-span-3 border-l border-white/10 p-6 overflow-y-auto bg-black/20">
+<h2 class="font-h2 text-h2 text-white mb-8">Intelligence Report</h2>
+<div class="space-y-10">
+<!-- Why this Architecture -->
+<div class="space-y-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-blue-500" data-icon="fact_check">fact_check</span>
+<h3 class="text-xs font-bold text-white uppercase tracking-widest">Why this architecture</h3>
+</div>
+<p class="text-sm text-slate-400 leading-relaxed">
+                        Optimized for high-throughput RAG workloads. Uses Kinesis for immediate ingestion while offloading vector indexing to a dedicated engine, ensuring minimal inference latency during peak spikes.
+                    </p>
+</div>
+<!-- Cost & Complexity -->
+<div class="grid grid-cols-2 gap-4">
+<div class="glass-surface p-4 rounded-xl">
+<div class="text-[10px] font-mono text-slate-500 uppercase mb-1">Monthly Cost</div>
+<div class="text-xl font-bold text-white">$4,280<span class="text-[10px] text-slate-500 ml-1">/mo</span></div>
+</div>
+<div class="glass-surface p-4 rounded-xl">
+<div class="text-[10px] font-mono text-slate-500 uppercase mb-1">Complexity</div>
+<div class="text-xl font-bold text-blue-500">7.2<span class="text-[10px] text-slate-500 ml-1">/10</span></div>
+</div>
+</div>
+<!-- Tradeoffs -->
+<div class="space-y-4">
+<h3 class="text-xs font-bold text-white uppercase tracking-widest">Tradeoffs</h3>
+<ul class="space-y-3">
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-slate-500 text-sm mt-0.5" data-icon="add_circle">add_circle</span>
+<span class="text-sm text-slate-400 italic">High reliability and automatic failover across AZs.</span>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-slate-500 text-sm mt-0.5" data-icon="remove_circle">remove_circle</span>
+<span class="text-sm text-slate-400 italic">Higher base cost due to managed vector service fees.</span>
+</li>
+</ul>
+</div>
+<!-- Risk Areas -->
+<div class="space-y-4">
+<h3 class="text-xs font-bold text-white uppercase tracking-widest">Risk Areas</h3>
+<div class="glass-surface rounded-xl overflow-hidden">
+<div class="p-4 border-b border-white/5 bg-red-500/5">
+<div class="flex items-center justify-between mb-2">
+<span class="text-[11px] font-bold text-red-400 uppercase">Vector Sync Delay</span>
+<span class="text-[10px] text-red-400 bg-red-400/10 px-2 py-0.5 rounded">Critical</span>
+</div>
+<div class="h-1 w-full bg-white/5 rounded-full overflow-hidden">
+<div class="h-full bg-red-500 w-[65%]"></div>
+</div>
+</div>
+<div class="p-4 bg-orange-500/5">
+<div class="flex items-center justify-between mb-2">
+<span class="text-[11px] font-bold text-orange-400 uppercase">Cold Storage Retrieval</span>
+<span class="text-[10px] text-orange-400 bg-orange-400/10 px-2 py-0.5 rounded">Medium</span>
+</div>
+<div class="h-1 w-full bg-white/5 rounded-full overflow-hidden">
+<div class="h-full bg-orange-500 w-[30%]"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Action Bar -->
+<div class="pt-6 border-t border-white/10 flex gap-3">
+<button class="flex-1 glass-surface py-3 rounded-lg text-xs font-bold hover:bg-white/10 transition-colors">EXPORT IAC</button>
+<button class="flex-1 glass-surface py-3 rounded-lg text-xs font-bold hover:bg-white/10 transition-colors">PDF REPORT</button>
+</div>
+</div>
+</section>
+</main>
+</body></html>

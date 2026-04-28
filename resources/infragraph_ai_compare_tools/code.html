@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Decision Intelligence - Compare Tools</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-secondary-fixed": "#001c39",
+                    "surface": "#131316",
+                    "primary-fixed": "#dbe1ff",
+                    "on-secondary-fixed-variant": "#004883",
+                    "surface-bright": "#3a393b",
+                    "on-primary-fixed": "#00174b",
+                    "on-primary": "#002a78",
+                    "background": "#131316",
+                    "outline": "#8d90a0",
+                    "on-surface-variant": "#c3c6d7",
+                    "on-background": "#e5e1e5",
+                    "tertiary-fixed": "#ffdbcd",
+                    "on-error": "#690005",
+                    "on-tertiary": "#581e00",
+                    "primary-fixed-dim": "#b4c5ff",
+                    "inverse-on-surface": "#313033",
+                    "surface-dim": "#131316",
+                    "surface-variant": "#353437",
+                    "outline-variant": "#434655",
+                    "on-error-container": "#ffdad6",
+                    "on-tertiary-fixed-variant": "#7d2d00",
+                    "secondary": "#a4c9ff",
+                    "on-primary-container": "#eeefff",
+                    "error-container": "#93000a",
+                    "on-surface": "#e5e1e5",
+                    "on-secondary": "#00315d",
+                    "surface-container-lowest": "#0e0e10",
+                    "surface-container-highest": "#353437",
+                    "inverse-surface": "#e5e1e5",
+                    "inverse-primary": "#0053db",
+                    "on-secondary-container": "#d6e5ff",
+                    "primary": "#b4c5ff",
+                    "tertiary": "#ffb596",
+                    "surface-container-high": "#2a2a2c",
+                    "secondary-fixed": "#d4e3ff",
+                    "secondary-fixed-dim": "#a4c9ff",
+                    "secondary-container": "#0267b8",
+                    "surface-tint": "#b4c5ff",
+                    "error": "#ffb4ab",
+                    "on-tertiary-fixed": "#360f00",
+                    "tertiary-container": "#bc4800",
+                    "primary-container": "#2563eb",
+                    "surface-container-low": "#1c1b1e",
+                    "on-tertiary-container": "#ffede6",
+                    "surface-container": "#201f22",
+                    "on-primary-fixed-variant": "#003ea8",
+                    "tertiary-fixed-dim": "#ffb596"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "md": "16px",
+                    "container-max": "1440px",
+                    "sm": "8px",
+                    "xl": "48px",
+                    "gutter": "24px",
+                    "unit": "4px",
+                    "xs": "4px",
+                    "lg": "24px"
+            },
+            "fontFamily": {
+                    "mono-label": ["Inter"],
+                    "display-lg": ["Inter"],
+                    "h1": ["Inter"],
+                    "body-base": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "h2": ["Inter"]
+            },
+            "fontSize": {
+                    "mono-label": ["12px", {"lineHeight": "1", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                    "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "600"}],
+                    "h1": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.03em", "fontWeight": "600"}],
+                    "body-base": ["14px", {"lineHeight": "1.6", "letterSpacing": "-0.01em", "fontWeight": "400"}],
+                    "body-sm": ["13px", {"lineHeight": "1.5", "letterSpacing": "-0.01em", "fontWeight": "400"}],
+                    "h2": ["24px", {"lineHeight": "1.3", "letterSpacing": "-0.02em", "fontWeight": "500"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { background-color: #020203; color: #e5e1e5; }
+        .glass-card {
+            background: linear-gradient(180deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.01) 100%);
+            backdrop-filter: blur(24px);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .active-rail {
+            box-shadow: 0 0 15px rgba(37, 99, 235, 0.3);
+        }
+    </style>
+</head>
+<body class="font-body-base">
+<!-- SideNavBar Shell -->
+<nav class="fixed left-0 top-0 h-full w-[240px] border-r border-white/10 bg-white/5 dark:bg-black/5 backdrop-blur-3xl flex flex-col h-full z-50">
+<div class="p-6">
+<span class="text-lg font-black tracking-tighter text-white uppercase">Decision Platform</span>
+<p class="text-[10px] uppercase tracking-widest text-slate-500 mt-1">Infrastructure Engine</p>
+</div>
+<div class="flex-1 mt-4">
+<div class="flex items-center gap-3 px-4 py-3 text-slate-400 transition-colors duration-200 hover:bg-white/10 hover:text-white cursor-pointer group">
+<span class="material-symbols-outlined text-lg" data-icon="search_insights">search_insights</span>
+<span class="font-mono-label text-sm font-medium tracking-tight">Query</span>
+</div>
+<div class="flex items-center gap-3 px-4 py-3 text-slate-400 transition-colors duration-200 hover:bg-white/10 hover:text-white cursor-pointer group">
+<span class="material-symbols-outlined text-lg" data-icon="dashboard_customize">dashboard_customize</span>
+<span class="font-mono-label text-sm font-medium tracking-tight">Explorer</span>
+</div>
+<div class="flex items-center gap-3 px-4 py-3 text-blue-500 border-l-2 border-blue-500 bg-white/5 shadow-[0_0_15px_rgba(37,99,235,0.1)] cursor-pointer group">
+<span class="material-symbols-outlined text-lg" data-icon="compare_arrows">compare_arrows</span>
+<span class="font-mono-label text-sm font-medium tracking-tight">Compare</span>
+</div>
+<div class="flex items-center gap-3 px-4 py-3 text-slate-400 transition-colors duration-200 hover:bg-white/10 hover:text-white cursor-pointer group">
+<span class="material-symbols-outlined text-lg" data-icon="architecture">architecture</span>
+<span class="font-mono-label text-sm font-medium tracking-tight">Architect</span>
+</div>
+</div>
+<div class="p-4 border-t border-white/10 flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-primary-container flex items-center justify-center text-[10px] font-bold">SO</div>
+<div class="flex flex-col">
+<span class="text-xs font-bold text-white">System Operator</span>
+<span class="text-[10px] text-slate-500">Administrator</span>
+</div>
+</div>
+</nav>
+<!-- TopAppBar Shell -->
+<header class="sticky top-0 z-40 w-full h-16 border-b border-white/10 bg-white/4 dark:bg-black/20 backdrop-blur-2xl flex items-center justify-between px-6 pl-[264px] w-full">
+<div class="flex items-center gap-4 flex-1">
+<span class="hidden md:block text-sm font-bold text-white/90">Decision Intelligence</span>
+<div class="relative w-full max-w-md group">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 text-sm" data-icon="search">search</span>
+<input class="w-full bg-black/20 border border-white/10 rounded-lg py-1.5 pl-10 pr-4 text-xs focus:ring-1 focus:ring-blue-500/50 focus:border-blue-500/50 transition-all" placeholder="Search architecture patterns..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-4 text-slate-400">
+<span class="material-symbols-outlined text-lg hover:text-blue-400 cursor-pointer transition-colors" data-icon="sensors">sensors</span>
+<span class="material-symbols-outlined text-lg hover:text-blue-400 cursor-pointer transition-colors" data-icon="notifications">notifications</span>
+<span class="material-symbols-outlined text-lg hover:text-blue-400 cursor-pointer transition-colors" data-icon="settings">settings</span>
+</div>
+<div class="h-8 w-8 rounded-full overflow-hidden border border-white/20">
+<img class="w-full h-full object-cover" data-alt="close-up portrait of a professional system administrator in a dark tech-focused environment with subtle blue lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDa4PTO9kvatfK8irspxGdRS_lHlSIzTxH7rv3N8RLkrR9t1Sd488bi7dt-BL_p5mV4uuvlrRqO1kL9Xu2MrdSlFtNQJbtuKgXiJV9k1nAQKNHsLh0x-0HTqDwxurmHyzn4Is-mOttBNftanOKfJOF11SwGZUUFvPDaIu1r3vwUfjM0EyzKjdMfUD7lGDIlvtlA5pFz-fg1ASqINb0WSp5-1ZYv04oQtVtTmKYXHP4oR-6FE1t_Q78QEQgNf9z4WhIHlcObISr67blb"/>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="pl-[240px] pt-4 min-h-screen">
+<div class="max-w-[1440px] mx-auto p-gutter grid grid-cols-12 gap-gutter">
+<!-- Comparison Table Header -->
+<div class="col-span-12 flex items-center justify-between mb-2">
+<div>
+<h1 class="font-h1 text-h1 text-white">Compare Tools</h1>
+<p class="text-slate-400 font-body-sm mt-1">Side-by-side technical evaluation of distributed message brokers.</p>
+</div>
+<div class="flex gap-3">
+<button class="bg-primary-container text-white px-4 py-2 rounded-lg text-xs font-bold border-t border-white/20 shadow-lg flex items-center gap-2">
+<span class="material-symbols-outlined text-sm" data-icon="export_notes">export_notes</span>
+                        Export Report
+                    </button>
+</div>
+</div>
+<!-- Comparison Matrix -->
+<div class="col-span-12 lg:col-span-9">
+<div class="glass-card rounded-xl overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-white/10 bg-white/5">
+<th class="p-6 font-mono-label text-slate-400 uppercase">Metric Cluster</th>
+<th class="p-6 border-l border-white/5">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded bg-slate-800 flex items-center justify-center border border-white/10">
+<span class="material-symbols-outlined text-blue-500" data-icon="data_object">data_object</span>
+</div>
+<div>
+<span class="block text-white font-bold">Kafka</span>
+<span class="block text-[10px] text-slate-500">v3.6 (Kraft)</span>
+</div>
+</div>
+</th>
+<th class="p-6 border-l border-white/5">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded bg-slate-800 flex items-center justify-center border border-white/10">
+<span class="material-symbols-outlined text-orange-400" data-icon="cloud_done">cloud_done</span>
+</div>
+<div>
+<span class="block text-white font-bold">Kinesis</span>
+<span class="block text-[10px] text-slate-500">AWS Managed</span>
+</div>
+</div>
+</th>
+<th class="p-6 border-l border-white/5">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded bg-slate-800 flex items-center justify-center border border-white/10">
+<span class="material-symbols-outlined text-red-500" data-icon="speed">speed</span>
+</div>
+<div>
+<span class="block text-white font-bold">Redpanda</span>
+<span class="block text-[10px] text-slate-500">v23.2 (C++)</span>
+</div>
+</div>
+</th>
+</tr>
+</thead>
+<tbody class="text-sm">
+<tr class="border-b border-white/5 hover:bg-white/5 transition-colors">
+<td class="p-6">
+<span class="font-bold text-white block">Latency (p99)</span>
+<span class="text-[10px] text-slate-500">Tail latency in ms</span>
+</td>
+<td class="p-6 border-l border-white/5">
+<div class="flex items-center justify-between mb-2">
+<span class="text-xs text-slate-300">12.4ms</span>
+<span class="text-[10px] text-yellow-500">Stable</span>
+</div>
+<div class="w-full bg-white/10 h-1.5 rounded-full">
+<div class="bg-blue-600 h-1.5 rounded-full" style="width: 65%"></div>
+</div>
+</td>
+<td class="p-6 border-l border-white/5">
+<div class="flex items-center justify-between mb-2">
+<span class="text-xs text-slate-300">25.8ms</span>
+<span class="text-[10px] text-slate-500">Varied</span>
+</div>
+<div class="w-full bg-white/10 h-1.5 rounded-full">
+<div class="bg-blue-600 h-1.5 rounded-full" style="width: 40%"></div>
+</div>
+</td>
+<td class="p-6 border-l border-white/5">
+<div class="flex items-center justify-between mb-2">
+<span class="text-xs text-slate-300">2.1ms</span>
+<span class="text-[10px] text-emerald-500">Optimal</span>
+</div>
+<div class="w-full bg-white/10 h-1.5 rounded-full">
+<div class="bg-blue-600 h-1.5 rounded-full" style="width: 95%"></div>
+</div>
+</td>
+</tr>
+<tr class="border-b border-white/5 hover:bg-white/5 transition-colors">
+<td class="p-6">
+<span class="font-bold text-white block">Throughput</span>
+<span class="text-[10px] text-slate-500">GB/s per cluster</span>
+</td>
+<td class="p-6 border-l border-white/5">
+<span class="text-xs text-white">High (Tunable)</span>
+<p class="text-[10px] text-slate-500 mt-1">Excellent for batching.</p>
+</td>
+<td class="p-6 border-l border-white/5">
+<span class="text-xs text-white">Shard-Limited</span>
+<p class="text-[10px] text-slate-500 mt-1">Predictable throughput.</p>
+</td>
+<td class="p-6 border-l border-white/5">
+<span class="text-xs text-white">Ultra-High</span>
+<p class="text-[10px] text-slate-500 mt-1">No JVM bottlenecks.</p>
+</td>
+</tr>
+<tr class="border-b border-white/5 hover:bg-white/5 transition-colors">
+<td class="p-6">
+<span class="font-bold text-white block">Cost Model</span>
+<span class="text-[10px] text-slate-500">TCO Projection</span>
+</td>
+<td class="p-6 border-l border-white/5 text-slate-400 text-xs">Self-managed compute + storage fees.</td>
+<td class="p-6 border-l border-white/5 text-slate-400 text-xs">Pay-per-shard/hour + PUT units.</td>
+<td class="p-6 border-l border-white/5 text-slate-400 text-xs">Infrastructure reduction (up to 3x).</td>
+</tr>
+<tr class="border-b border-white/5 hover:bg-white/5 transition-colors">
+<td class="p-6">
+<span class="font-bold text-white block">Ecosystem Maturity</span>
+<span class="text-[10px] text-slate-500">Connectors &amp; Tooling</span>
+</td>
+<td class="p-6 border-l border-white/5">
+<div class="flex gap-1">
+<span class="w-2 h-2 rounded-full bg-blue-500"></span>
+<span class="w-2 h-2 rounded-full bg-blue-500"></span>
+<span class="w-2 h-2 rounded-full bg-blue-500"></span>
+<span class="w-2 h-2 rounded-full bg-blue-500"></span>
+<span class="w-2 h-2 rounded-full bg-blue-500"></span>
+</div>
+</td>
+<td class="p-6 border-l border-white/5">
+<div class="flex gap-1">
+<span class="w-2 h-2 rounded-full bg-blue-500"></span>
+<span class="w-2 h-2 rounded-full bg-blue-500"></span>
+<span class="w-2 h-2 rounded-full bg-blue-500"></span>
+<span class="w-2 h-2 rounded-full bg-slate-700"></span>
+<span class="w-2 h-2 rounded-full bg-slate-700"></span>
+</div>
+</td>
+<td class="p-6 border-l border-white/5">
+<div class="flex gap-1">
+<span class="w-2 h-2 rounded-full bg-blue-500"></span>
+<span class="w-2 h-2 rounded-full bg-blue-500"></span>
+<span class="w-2 h-2 rounded-full bg-blue-500"></span>
+<span class="w-2 h-2 rounded-full bg-blue-500"></span>
+<span class="w-2 h-2 rounded-full bg-slate-700"></span>
+</div>
+</td>
+</tr>
+<tr class="border-b border-white/5 hover:bg-white/5 transition-colors">
+<td class="p-6">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-error text-xs" data-icon="report">report</span>
+<span class="font-bold text-error block">Failure Scenarios</span>
+</div>
+</td>
+<td class="p-6 border-l border-white/5 text-slate-400 text-[11px] leading-relaxed">
+                                        Zookeeper/KRaft partition splits can cause producer hangs. High operational risk during rebalancing.
+                                    </td>
+<td class="p-6 border-l border-white/5 text-slate-400 text-[11px] leading-relaxed">
+                                        Throttling exceptions under sudden bursts. Retries required at application level for shard limits.
+                                    </td>
+<td class="p-6 border-l border-white/5 text-slate-400 text-[11px] leading-relaxed">
+                                        Shadow indexing failures on S3. Rapid recovery but disk-intensive during node failure.
+                                    </td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Bento Secondary Metrics -->
+<div class="grid grid-cols-3 gap-6 mt-6">
+<div class="glass-card p-6 rounded-xl">
+<div class="flex items-center justify-between mb-4">
+<span class="font-mono-label text-slate-400 uppercase text-[10px]">Scaling Speed</span>
+<span class="material-symbols-outlined text-blue-500 text-sm" data-icon="trending_up">trending_up</span>
+</div>
+<div class="flex items-end gap-2">
+<span class="text-2xl font-bold text-white">Fast</span>
+<span class="text-[10px] text-emerald-500 mb-1">+40% vs Legacy</span>
+</div>
+<p class="text-[10px] text-slate-500 mt-2">Redpanda leads in cluster expansion time (no rebalance required).</p>
+</div>
+<div class="glass-card p-6 rounded-xl">
+<div class="flex items-center justify-between mb-4">
+<span class="font-mono-label text-slate-400 uppercase text-[10px]">Op. Complexity</span>
+<span class="material-symbols-outlined text-blue-500 text-sm" data-icon="settings_input_component">settings_input_component</span>
+</div>
+<div class="flex items-end gap-2">
+<span class="text-2xl font-bold text-white">Medium</span>
+<span class="text-[10px] text-slate-500 mb-1">Normalized</span>
+</div>
+<p class="text-[10px] text-slate-500 mt-2">Managed Kinesis wins for zero-ops, followed by Kraft-mode Kafka.</p>
+</div>
+<div class="glass-card p-6 rounded-xl border-l-2 border-l-blue-600">
+<div class="flex items-center justify-between mb-4">
+<span class="font-mono-label text-blue-500 uppercase text-[10px]">Architect's Pick</span>
+<span class="material-symbols-outlined text-blue-500 text-sm" data-icon="star">star</span>
+</div>
+<div class="flex items-end gap-2">
+<span class="text-2xl font-bold text-white">Redpanda</span>
+</div>
+<p class="text-[10px] text-slate-400 mt-2">Recommended for modern cloud-native apps requiring sub-5ms tail latency.</p>
+</div>
+</div>
+</div>
+<!-- Right Panel: AI Summary -->
+<aside class="col-span-12 lg:col-span-3 space-y-6">
+<div class="glass-card p-6 rounded-xl relative overflow-hidden">
+<div class="absolute top-0 right-0 p-2">
+<span class="flex h-2 w-2">
+<span class="animate-ping absolute inline-flex h-2 w-2 rounded-full bg-blue-400 opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-blue-500"></span>
+</span>
+</div>
+<div class="flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined text-blue-500" data-icon="auto_awesome">auto_awesome</span>
+<span class="font-bold text-white text-sm">AI Summary &amp; Tradeoffs</span>
+</div>
+<div class="space-y-4">
+<div>
+<span class="text-[10px] font-bold text-slate-500 uppercase tracking-widest block mb-2">Primary Tradeoff</span>
+<p class="text-xs text-slate-300 leading-relaxed">
+                                Moving to <span class="text-white font-bold">Kinesis</span> trades granular control and performance for <span class="text-blue-400">zero operational overhead</span>. Ideal for AWS-native pipelines where &lt;20ms latency is not critical.
+                            </p>
+</div>
+<div class="pt-4 border-t border-white/10">
+<span class="text-[10px] font-bold text-slate-500 uppercase tracking-widest block mb-2">Hard Constraints</span>
+<ul class="space-y-2">
+<li class="flex gap-2 items-start">
+<span class="material-symbols-outlined text-blue-500 text-xs mt-0.5" data-icon="check_circle">check_circle</span>
+<span class="text-xs text-slate-400">Redpanda requires XFS or EXT4 file systems for direct I/O performance.</span>
+</li>
+<li class="flex gap-2 items-start">
+<span class="material-symbols-outlined text-blue-500 text-xs mt-0.5" data-icon="check_circle">check_circle</span>
+<span class="text-xs text-slate-400">Kafka requires careful JVM tuning to avoid GC pauses in high-throughput modes.</span>
+</li>
+<li class="flex gap-2 items-start">
+<span class="material-symbols-outlined text-blue-500 text-xs mt-0.5" data-icon="check_circle">check_circle</span>
+<span class="text-xs text-slate-400">Kinesis has a 1MB payload limit per record.</span>
+</li>
+</ul>
+</div>
+<div class="pt-4">
+<button class="w-full bg-white/5 border border-white/10 py-2 rounded-lg text-[11px] font-bold text-slate-300 hover:bg-white/10 transition-all flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-sm" data-icon="chat">chat</span>
+                                Ask Architect AI
+                            </button>
+</div>
+</div>
+</div>
+<div class="glass-card p-6 rounded-xl">
+<span class="text-[10px] font-bold text-slate-500 uppercase tracking-widest block mb-4">Regional Availability</span>
+<div class="space-y-3">
+<div class="flex items-center justify-between">
+<span class="text-xs text-slate-400">US-East-1</span>
+<span class="text-[10px] font-mono text-emerald-500 bg-emerald-500/10 px-1.5 py-0.5 rounded">ONLINE</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-xs text-slate-400">EU-Central-1</span>
+<span class="text-[10px] font-mono text-emerald-500 bg-emerald-500/10 px-1.5 py-0.5 rounded">ONLINE</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-xs text-slate-400">AP-South-1</span>
+<span class="text-[10px] font-mono text-yellow-500 bg-yellow-500/10 px-1.5 py-0.5 rounded">DEGRADED</span>
+</div>
+</div>
+</div>
+<div class="rounded-xl overflow-hidden h-32 relative border border-white/10">
+<img class="w-full h-full object-cover grayscale opacity-50" data-alt="abstract digital grid representing a high-performance network infrastructure with glowing blue circuits and depth of field" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCa8dM6NARM6DIw-V_Ll49a1tZj1aE9nT2K7BU2Oeds9xk3GUo3dso21zGC_mEqJQn-VSFu9fcgfFovAFFUPPqpHIDuTJXuW8Et-ysi_pq2mUo-OtCETTT9Pi2StBWHA92oeUfIDJhjJ_OkJIi7XC5mEgTwgBA8ZvaG21cHtWd5hShtP93ZyLHvbM2szjuCbpljVHtPEZWDdtTlUTokpdYi1yiWhHiMOOBxva4ujZFRo8zMEOa0MgwmNqiPg2vrcP3NN39AcP8VQAI0"/>
+<div class="absolute inset-0 bg-gradient-to-t from-[#020203] to-transparent"></div>
+<div class="absolute bottom-3 left-4">
+<span class="text-[10px] font-bold text-white uppercase">System Health View</span>
+</div>
+</div>
+</aside>
+</div>
+</main>
+</body></html>
